@@ -1,0 +1,129 @@
+/* Token Launch Radar — "Watchtower" theme.
+   Palette (six colours, chosen for a DeFi launch radar, terminal vernacular):
+     slate ground  #0e1420   panel slate  #141c2c / #1a2436
+     hairline      #26334a   text         #e9edf4   muted #93a1b5
+     beacon amber  #f2a93b   (watchlist, ledger figures, top ranks)
+     signal cyan   #57c7d4   (implied value, interactive accents)
+     up #4cc38a · down #e5534b (7-day move only)
+   Type: Liberation/DejaVu sans for prose, the matching mono for every
+   number — figures are the product here, so figures get the display face.
+   Radius logic: 4px on anything that holds data or takes input; the ledger
+   strip and the board are squared off where they meet the page edge of
+   their column, like a printed terminal ledger. */
+:root {
+  --ink: #0e1420;
+  --panel: #141c2c;
+  --panel2: #1a2436;
+  --line: #26334a;
+  --text: #e9edf4;
+  --muted: #93a1b5;
+  --beacon: #f2a93b;
+  --signal: #57c7d4;
+  --up: #4cc38a;
+  --down: #e5534b;
+  --mono: "Liberation Mono", "DejaVu Sans Mono", Consolas, monospace;
+  --sans: "Liberation Sans", "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--text); font: 14.5px/1.55 var(--sans);
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(rgba(87, 199, 212, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(87, 199, 212, .075) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.top { display: flex; justify-content: space-between; align-items: flex-start; padding: 28px 36px 4px; }
+.brand { display: flex; gap: 14px; align-items: flex-start; }
+.mark { color: var(--beacon); font-size: 30px; line-height: 1.15; }
+h1 { margin: 0; font-size: 29px; font-weight: 700; letter-spacing: .1px; }
+.sub { margin: 4px 0 0; color: var(--muted); max-width: 620px; font-size: 14.5px; }
+.asof { color: var(--muted); font-family: var(--mono); font-size: 12.5px; text-align: right; padding-top: 9px; }
+
+/* The ledger strip: the one loud element. A beacon rule on top, oversized
+   mono figures, hairline dividers — the model's vital signs, readable from
+   across the room. Everything below it stays quiet. */
+.strip {
+  display: flex; flex-wrap: wrap; margin: 20px 36px 4px;
+  background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--beacon);
+  border-radius: 4px;
+}
+.led { padding: 13px 20px 11px; border-right: 1px solid var(--line); }
+.led:last-child { border-right: none; }
+.led b { display: block; font-family: var(--mono); font-size: 21px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.led b em { font-style: normal; color: var(--beacon); }
+.led span { font-size: 12.5px; color: var(--muted); }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: end;
+  margin: 14px 36px 0; padding: 13px 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+}
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.controls label.grow { flex: 1 1 210px; }
+.controls label.chk { flex-direction: row; align-items: center; gap: 7px; font-size: 14px; color: var(--text); padding-bottom: 7px; }
+.controls input[type="search"], .controls select {
+  background: var(--ink); color: var(--text); border: 1px solid var(--line);
+  border-radius: 4px; padding: 7px 9px; font-size: 14px; font-family: var(--sans);
+}
+.controls input[type="checkbox"] { accent-color: var(--beacon); width: 16px; height: 16px; }
+.count { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: 13px; padding-bottom: 8px; }
+
+main { margin: 14px 36px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; font-size: 13px; font-weight: 600; color: var(--muted);
+  padding: 11px 12px; border-bottom: 1px solid var(--line);
+  cursor: pointer; white-space: nowrap; user-select: none;
+}
+thead th.num, td.num { text-align: right; }
+thead th.sorted { color: var(--signal); }
+tbody td { padding: 9px 12px; border-bottom: 1px solid #1c2637; vertical-align: middle; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel2); }
+td.rank { font-family: var(--mono); font-size: 16px; color: var(--muted); }
+td.rank.top { color: var(--beacon); font-weight: 700; }
+td .nm { font-weight: 600; font-size: 15px; }
+td .cat { color: var(--muted); font-size: 12.5px; display: block; }
+td.num { font-family: var(--mono); font-size: 13.5px; }
+td.val { color: var(--signal); font-weight: 700; }
+.star { color: var(--beacon); }
+.up { color: var(--up); } .down { color: var(--down); }
+.chains { color: var(--muted); font-size: 12.5px; max-width: 210px; }
+.hint { color: var(--muted); font-size: 13px; margin: 10px 14px 13px; }
+
+#detail {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 94vw);
+  background: var(--panel2); border-left: 3px solid var(--beacon);
+  padding: 24px 26px; overflow-y: auto; z-index: 5;
+  box-shadow: -18px 0 44px rgba(0,0,0,.5);
+}
+#detail h2 { margin: 0 26px 2px 0; font-size: 21px; }
+#detail .dcat { color: var(--muted); margin: 0 0 14px; }
+#detail .close {
+  position: absolute; top: 16px; right: 18px; background: none; border: 1px solid var(--line);
+  color: var(--text); border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 14px;
+}
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 5px 14px; font-size: 14px; margin: 0 0 16px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--mono); text-align: right; }
+#detail h3 { font-size: 15px; font-weight: 700; color: var(--signal); margin: 18px 0 8px; }
+#detail ol { margin: 0; padding-left: 20px; }
+#detail ol li { margin-bottom: 9px; font-size: 14px; }
+#detail p.risk, #detail p.work { font-size: 14px; }
+#detail p.work { font-family: var(--mono); font-size: 13px; background: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+
+.panel { margin: 16px 36px 0; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; }
+.panel h2 { margin: 0 0 6px; font-size: 18px; }
+.panel p { color: var(--muted); margin: 6px 0; max-width: 980px; }
+.panel p b, .panel li b { color: var(--text); }
+.panel table { margin-top: 8px; }
+.panel td, .panel th { padding: 6px 10px; cursor: default; }
+.panel ul { color: var(--muted); margin: 6px 0; padding-left: 20px; max-width: 980px; }
+.panel li { margin-bottom: 5px; }
+.mono { font-family: var(--mono); font-size: 13px; }
+footer { margin: 20px 36px 30px; color: var(--muted); font-size: 13px; max-width: 980px; }
+@media (max-width: 760px) {
+  .top, .controls, main, .panel { margin-left: 14px; margin-right: 14px; }
+  .strip { margin-left: 14px; margin-right: 14px; }
+  .chains { display: none; }
+}

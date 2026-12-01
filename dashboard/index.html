@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">◉</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that record no token yet, ranked by what their launch would be worth — and how to farm each one.</p>
+    </div>
+  </div>
+  <div class="asof" id="asof"></div>
+</header>
+
+<section class="strip" id="integrity" aria-label="Integrity and method in brief"></section>
+
+<section class="controls" aria-label="Filters">
+  <label class="grow">Search <input id="q" type="search" placeholder="protocol name or slug"></label>
+  <label>Category <select id="fcat"></select></label>
+  <label>Chain <select id="fchain"></select></label>
+  <label>Min TVL <select id="ftvl">
+    <option value="0">any</option><option value="10000000">$10M</option>
+    <option value="50000000">$50M</option><option value="100000000">$100M</option>
+    <option value="500000000">$500M</option>
+  </select></label>
+  <label class="chk"><input id="fwatch" type="checkbox"> Watchlist only ★</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th>
+      <th data-k="implied" class="num sorted">Implied value</th>
+      <th data-k="fdv" class="num">Launch FDV</th>
+      <th data-k="odds" class="num">Launch odds</th>
+      <th data-k="tvl" class="num">TVL</th>
+      <th data-k="chg" class="num">7d</th>
+      <th data-k="age" class="num">Age</th>
+      <th>Chains</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Click a row for the protocol's detail: the model's working, its farm plan and its risks. Click a column heading to sort.</p>
+</main>
+
+<aside id="detail" hidden></aside>
+
+<section class="panel" id="peers"></section>
+<section class="panel" id="method"></section>
+
+<footer>
+  <p>Implied value is this radar's own claim: a fitted launch FDV multiplied by fitted launch odds, both derived from the snapshot's figures alone. “Records no token” is DefiLlama's record as sealed in the snapshot — a protocol may still have a token its record does not carry. Nothing here is a prediction that a token will be issued.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
